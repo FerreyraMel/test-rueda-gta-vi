@@ -57,6 +57,11 @@ kbd{font-family:monospace;font-size:12px;background:#2A1546;border:1px solid #57
 .topbar{width:100%;display:flex;justify-content:space-between;align-items:center;padding:14px 22px;background:rgba(18,7,31,.85);position:relative}
 .topbar::after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--holo);background-size:300% 100%;animation:holo 8s linear infinite}
 .topbar .prompt{font-size:20px;font-weight:900}
+.timer{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:baseline;gap:4px;padding:6px 14px;border-radius:30px;background:rgba(10,4,20,.7);border:1.5px solid rgba(63,224,240,.5);font-family:monospace;font-size:14px;color:var(--cyan)}
+.timer b{font-size:20px;color:#fff;min-width:2ch;text-align:right}
+.timer.low{border-color:var(--pink);color:var(--pink);animation:pulse 1s ease-in-out infinite}
+.timer.low b{color:var(--pink)}
+@keyframes pulse{50%{box-shadow:0 0 18px rgba(255,79,160,.6)}}
 .topbar .meta{font-family:monospace;color:var(--cyan);font-size:12px;letter-spacing:.1em}
 .arena{flex:1;width:100%;display:flex;align-items:center;justify-content:center;gap:24px;padding:14px}
 .stage{position:relative;width:min(calc(100vw - 330px),calc((100vh - 130px)*1.6));aspect-ratio:16/10;border-radius:16px;overflow:hidden;user-select:none;touch-action:none;box-shadow:0 0 0 1.5px rgba(255,255,255,.08),0 20px 50px rgba(0,0,0,.5)}
@@ -170,7 +175,7 @@ kbd{font-family:monospace;font-size:12px;background:#2A1546;border:1px solid #57
 </section>
 
 <section class="screen" id="task">
-  <div class="topbar"><div class="prompt" id="taskP"></div><div class="meta" id="taskM"></div></div>
+  <div class="topbar"><div class="prompt" id="taskP"></div><div class="timer" id="timer"><span class="clk">⏱</span><b id="timerN">40</b><span>s</span></div><div class="meta" id="taskM"></div></div>
   <div class="arena">
     <div class="stage" id="stage"><div class="scene"></div><div class="wheel" id="wheel"></div><div class="flash" id="flash"></div></div>
     <div class="answers" id="answers"></div>
@@ -238,7 +243,7 @@ const TASKS=[
  {id:'T3',short:'Armas largas',type:'question',prompt:'¿Cuántas armas largas llevás?',hint:'Respondé con 1–4 o clic.',options:['1','2','3','No sé'],correct:2},
  {id:'T4',short:'Francotirador',type:'select',prompt:'Elegí el rifle de francotirador',hint:'Q / E, rueda del mouse o LB / RB cambian de arma.',target:'sniper'},
 ];
-const TIMEOUT=20000;
+const TIMEOUT=40000;
 const MAX_ERR=5;
 const NAME={actual:'Rueda actual',propuesta:'Rueda rediseñada',indiferente:'Me da igual'};
 let S={pid:'',order:'AB',wi:0,ti:0,rows:[],hover:null,longIdx:0,running:false,t0:0,errors:0,input:'teclado',timer:null,pref:null,comment:'',sent:false};
@@ -431,8 +436,17 @@ function startTask(){
   if(t.type==='question'){A.innerHTML=t.options.map((o,k)=>`<button data-k="${k}"><span>${k+1}</span>${o}</button>`).join('');A.classList.add('on');
     A.querySelectorAll('button').forEach(b=>b.onclick=()=>answer(+b.dataset.k));}
   else{A.innerHTML='';A.classList.remove('on');}
-  show('task');render();S.t0=performance.now();
+  show('task');render();S.t0=performance.now();startCountdown();
   clearTimeout(S.timer);S.timer=setTimeout(()=>notice('Se terminó el tiempo.<br>Pasamos a la siguiente.','tiempo agotado'),TIMEOUT);
+}
+function startCountdown(){
+  clearInterval(S.cd);
+  const tick=()=>{
+    const left=Math.max(0,Math.ceil((TIMEOUT-(performance.now()-S.t0))/1000));
+    $('timerN').textContent=left;$('timer').classList.toggle('low',left<=10);
+    if(!S.running||S.blocked||left<=0)clearInterval(S.cd);
+  };
+  tick();S.cd=setInterval(tick,200);
 }
 function answer(k){if(!S.running||S.blocked)return;const t=TASKS[S.ti];finishTask(k===t.correct,t.options[k]);}
 function finishTask(ok,resp){
