@@ -132,16 +132,16 @@ kbd{font-family:monospace;font-size:12px;background:#2A1546;border:1px solid #57
   <div class="card">
     <div class="kick">Test · 5 minutos · Solo PC</div>
     <h1>¿Qué rueda de armas <span class="holo">se usa mejor?</span></h1>
-    <p>Dos ruedas de GTA VI, cuatro tareas en cada una. Se evalúa el diseño, no a vos.</p>
+    <p>Dos ruedas de GTA VI, cuatro tareas en cada una. Se evalúa el diseño, no a ti.</p>
     <div class="pc">💻 Solo se puede responder desde una computadora (no en celular).</div>
     <div class="pc lofi">✏️ Las dos ruedas son prototipos de baja fidelidad: los íconos son provisorios y no se verán así en una versión final.</div>
     <label for="pid">Tu nombre</label>
     <input type="text" id="pid" placeholder="Ej.: Jason" autocomplete="off">
-    <div class="pill"><span class="dot" id="gpdot"></span><span id="gptxt">Sin mando conectado</span></div>
+    <div class="pill"><span class="dot" id="gpdot"></span><span id="gptxt">Sin control conectado</span></div>
     <div class="ctrls">
       <div><b>Teclado</b><kbd>←</kbd><kbd>→</kbd> apuntar<br><kbd>Q</kbd><kbd>E</kbd> cambiar arma<br><kbd>Enter</kbd> elegir</div>
       <div><b>Mouse</b>Mover: apuntar<br>Rueda: cambiar arma<br>Clic: elegir</div>
-      <div><b>Mando</b>Stick: apuntar<br>LB / RB: cambiar arma<br>A / ✕: elegir</div>
+      <div><b>Control</b>Stick: apuntar<br>LB / RB: cambiar arma<br>A / ✕: elegir</div>
     </div>
     <button class="btn" id="startBtn">Empezar</button>
   </div>
@@ -150,8 +150,8 @@ kbd{font-family:monospace;font-size:12px;background:#2A1546;border:1px solid #57
 <section class="screen" id="mobile">
   <div class="card center">
     <div class="kick">Solo PC</div>
-    <h1>Abrilo desde <span class="holo">una computadora</span></h1>
-    <p>Este test necesita teclado, mouse o mando, así que no funciona en celular. Copiá el link y abrilo en una PC.</p>
+    <h1>Ábrelo desde <span class="holo">una computadora</span></h1>
+    <p>Este test necesita teclado, mouse o control, así que no funciona en celular. Copia el link y ábrelo en una PC.</p>
     <button class="btn ghost" id="copyLink">Copiar link</button>
   </div>
 </section>
@@ -194,7 +194,7 @@ kbd{font-family:monospace;font-size:12px;background:#2A1546;border:1px solid #57
 <section class="screen" id="pref">
   <div class="card">
     <div class="kick">Última</div>
-    <h1>¿Con cuál <span class="holo">te quedás?</span></h1>
+    <h1>¿Con cuál <span class="holo">te quedas?</span></h1>
     <div class="btns" id="prefBtns">
       <button class="btn ghost" data-v="actual">Actual</button>
       <button class="btn ghost" data-v="propuesta">Rediseñada</button>
@@ -220,28 +220,28 @@ kbd{font-family:monospace;font-size:12px;background:#2A1546;border:1px solid #57
 <div class="credit">Test de Usabilidad UX UI | <b>Melisa Ferreyra</b></div>
 
 <script>
-// Pegá acá la URL de tu Google Apps Script (termina en /exec):
+// URL de la aplicación web de Google Apps Script (termina en /exec):
 const SHEET_URL='https://script.google.com/macros/s/AKfycbw0sby0uSuv3T5dhAKTDtW1M8pKb9QTd8V67shNUxGh_JurkbJLHWxM-IQtr70H6DeguQ/exec';
 
 const SLOTS=[
- {cat:'SIDEARM',items:[{id:'pistol',name:'Pistol',ammo:[10,29],icon:'pistol',glow:'#2EE6D6'}]},
- {cat:'HEAVY',items:[]},
- {cat:'MELEE',items:[{id:'fist',name:'Unarmed',cat2:'In hand',icon:'fist',glow:'#FF6FAE'}]},
- {cat:'EQUIPMENT',items:[{id:'binoculars',name:'Binoculars',icon:'binoc'}]},
- {cat:'LONGARM',items:[
-   {id:'carbine',name:'Carbine Rifle',ammo:[20,100],icon:'rifle',glow:'#E8C35A',stats:[5.8,7.5,5.2,7.2]},
-   {id:'shotgun',name:'Pump Shotgun',ammo:[7,44],icon:'shotgun',glow:'#E8C35A',stats:[8.1,4.2,6.0,2.9]},
-   {id:'sniper',name:'Sniper Rifle',ammo:[4,76],icon:'sniper',glow:'#E8C35A',stats:[6.8,8.4,2.7,8.4]}]},
- {cat:'BLADE',items:[{id:'knife',name:'Knife',icon:'knife'}]},
- {cat:'SMG',items:[]},
- {cat:'EXPLOSIVES',items:[{id:'molotov',name:'Molotov',ammo:[1],icon:'molotov'}]},
+ {cat:'ARMA CORTA',items:[{id:'pistol',name:'Pistola',ammo:[10,29],icon:'pistol',glow:'#2EE6D6'}]},
+ {cat:'PESADAS',items:[]},
+ {cat:'CUERPO A CUERPO',items:[{id:'fist',name:'Desarmado',cat2:'En la mano',icon:'fist',glow:'#FF6FAE'}]},
+ {cat:'EQUIPO',items:[{id:'binoculars',name:'Binoculares',icon:'binoc'}]},
+ {cat:'ARMA LARGA',items:[
+   {id:'carbine',name:'Carabina',ammo:[20,100],icon:'rifle',glow:'#E8C35A',stats:[5.8,7.5,5.2,7.2]},
+   {id:'shotgun',name:'Escopeta',ammo:[7,44],icon:'shotgun',glow:'#E8C35A',stats:[8.1,4.2,6.0,2.9]},
+   {id:'sniper',name:'Francotirador',ammo:[4,76],icon:'sniper',glow:'#E8C35A',stats:[6.8,8.4,2.7,8.4]}]},
+ {cat:'ARMA BLANCA',items:[{id:'knife',name:'Cuchillo',icon:'knife'}]},
+ {cat:'SUBFUSIL',items:[]},
+ {cat:'EXPLOSIVOS',items:[{id:'molotov',name:'Molotov',ammo:[1],icon:'molotov'}]},
 ];
 const LONG=4;
 const TASKS=[
- {id:'T1',short:'Molotov',type:'select',prompt:'Elegí la molotov',hint:'Enter, clic o A / ✕ para elegir.',target:'molotov'},
- {id:'T2',short:'Munición pistola',type:'question',prompt:'¿Cuánta munición tiene la pistola?',hint:'Respondé con 1–5 o clic.',options:['10 en el cargador, 29 de reserva','29 en el cargador, 10 de reserva','39 en total','1029','No sé'],correct:0},
- {id:'T3',short:'Armas largas',type:'question',prompt:'¿Cuántas armas largas llevás?',hint:'Respondé con 1–4 o clic.',options:['1','2','3','No sé'],correct:2},
- {id:'T4',short:'Francotirador',type:'select',prompt:'Elegí el rifle de francotirador',hint:'Q / E, rueda del mouse o LB / RB cambian de arma.',target:'sniper'},
+ {id:'T1',short:'Molotov',type:'select',prompt:'Elige la molotov',hint:'Enter, clic o A / ✕ para elegir.',target:'molotov'},
+ {id:'T2',short:'Munición pistola',type:'question',prompt:'¿Cuánta munición tiene la pistola?',hint:'Responde con 1–5 o clic.',options:['10 en el cargador, 29 de reserva','29 en el cargador, 10 de reserva','39 en total','1029','No sé'],correct:0},
+ {id:'T3',short:'Armas largas',type:'question',prompt:'¿Cuántas armas largas llevas?',hint:'Responde con 1–4 o clic.',options:['1','2','3','No sé'],correct:2},
+ {id:'T4',short:'Francotirador',type:'select',prompt:'Elige el rifle de francotirador',hint:'Q / E, rueda del mouse o LB / RB cambian de arma.',target:'sniper'},
 ];
 const TIMEOUT=40000;
 const MAX_ERR=5;
@@ -276,7 +276,7 @@ function render(){ if(wheelKind()==='actual') renderCurrent(); else renderPropos
 
 function renderCurrent(){
   const w=$('wheel');w.className='wheel cur';
-  let h=`<div class="tabs"><span class="r1">R1</span><div class="t"><span class="a">WEAPONS</span><span>ITEMS</span></div></div>`;
+  let h=`<div class="tabs"><span class="r1">R1</span><div class="t"><span class="a">ARMAS</span><span>OBJETOS</span></div></div>`;
   SLOTS.forEach((s,i)=>{
     const [x,y]=pos(i,31);
     const it=s.items[i===LONG?S.longIdx:0];
@@ -297,10 +297,10 @@ function renderCurrent(){
   const it=cur?cur.items[S.hover===LONG?S.longIdx:0]:null;
   h+=`<div class="center">${it?`<div class="n">${it.name}</div><div class="c">${it.cat2||cur.cat}</div>`:cur?`<div class="c">${cur.cat}</div>`:''}</div>`;
   if(it&&it.stats){
-    const L=['Damage','Accuracy','Handling','Range'];
+    const L=['Daño','Precisión','Manejo','Alcance'];
     h+=`<div class="stats"><div class="h">${it.name}</div>${it.stats.map((v,k)=>`<div class="s"><span>${L[k]}</span><span>${v.toFixed(1)}</span></div><div class="b"><i style="width:${v*10}%"></i></div>`).join('')}</div>`;
   }
-  h+=`<div class="prompts">STOW LONGARMS ▢ &nbsp; TAKE AMMO PACK (0/3) ✕</div>`;
+  h+=`<div class="prompts">GUARDAR ARMAS LARGAS ▢ &nbsp; TOMAR MUNICIÓN (0/3) ✕</div>`;
   w.innerHTML=h;
 }
 
@@ -322,7 +322,7 @@ function renderProposal(){
     if(it){
       const sc=hv?1.25:1.05;
       s+=`<g transform="translate(${mx-32*sc},${my-24*sc}) scale(${sc})" opacity="${hv?1:.85}">${iconSVG(it.icon,true)}</g>`;
-      s+=`<text x="${mx}" y="${my+22}" text-anchor="middle" font-family="monospace" font-size="9" letter-spacing="1.2" fill="#fff" fill-opacity=".85">${sl.cat}</text>`;
+      s+=`<text x="${mx}" y="${my+22}" text-anchor="middle" font-family="monospace" font-size="${sl.cat.length>12?8:9}" letter-spacing="${sl.cat.length>12?.4:1.2}" fill="#fff" fill-opacity=".85">${sl.cat}</text>`;
       if(it.ammo) s+=`<text x="${mx}" y="${my+34}" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="10" fill="#fff">${it.ammo.length>1?it.ammo.join(' / '):it.ammo[0]}</text>`;
       if(i===LONG){sl.items.forEach((_,k)=>{const o=k===S.longIdx;s+=`<circle cx="${mx-(sl.items.length-1)*5+k*10}" cy="${my+(it.ammo?44:34)}" r="${o?3.2:2.2}" fill="${o?'#FF5FA2':'#fff'}" fill-opacity="${o?1:.5}"/>`;});}
     } else s+=`<text x="${mx}" y="${my+3}" text-anchor="middle" font-family="monospace" font-size="9" letter-spacing="1.2" fill="#fff" fill-opacity=".3">${sl.cat}</text>`;
@@ -344,7 +344,7 @@ function renderProposal(){
       s+=`<text x="${CX}" y="${CY-22}" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="${it.name.length>11?15:18}" fill="#fff">${it.name.toUpperCase()}</text>`;
       if(it.ammo) s+=`<text x="${CX}" y="${CY-6}" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="11" fill="#fff">${it.ammo.length>1?it.ammo.join(' / '):it.ammo[0]}</text>`;
     }
-    if(it.stats){const y0=multi?CY+23:CY+9;['DMG','ACC','HND','RNG'].forEach((l,k)=>{const y=y0+k*9;s+=`<text x="${CX-46}" y="${y+3}" font-family="monospace" font-size="7" fill="#fff" fill-opacity=".6">${l}</text><rect x="${CX-26}" y="${y-1}" width="70" height="3.5" rx="1.7" fill="#fff" fill-opacity=".15"/><rect x="${CX-26}" y="${y-1}" width="${7*it.stats[k]}" height="3.5" rx="1.7" fill="#fff"/>`;});}
+    if(it.stats){const y0=multi?CY+23:CY+9;['DAÑ','PRE','MAN','ALC'].forEach((l,k)=>{const y=y0+k*9;s+=`<text x="${CX-46}" y="${y+3}" font-family="monospace" font-size="7" fill="#fff" fill-opacity=".6">${l}</text><rect x="${CX-26}" y="${y-1}" width="70" height="3.5" rx="1.7" fill="#fff" fill-opacity=".15"/><rect x="${CX-26}" y="${y-1}" width="${7*it.stats[k]}" height="3.5" rx="1.7" fill="#fff"/>`;});}
   } else if(cur){s+=`<text x="${CX}" y="${CY+4}" text-anchor="middle" font-family="monospace" font-size="10" letter-spacing="1.4" fill="#fff" fill-opacity=".5">${cur.cat} · VACÍO</text>`;}
   s+=`</svg>`;w.innerHTML=s;
 }
@@ -399,7 +399,7 @@ document.addEventListener('keydown',e=>{
 let prevB=[];
 function gpLoop(){
   const pads=navigator.getGamepads?navigator.getGamepads():[];const gp=[...pads].find(p=>p);
-  $('gpdot').classList.toggle('ok',!!gp);$('gptxt').textContent=gp?'Mando conectado':'Sin mando conectado';
+  $('gpdot').classList.toggle('ok',!!gp);$('gptxt').textContent=gp?'Control conectado':'Sin control conectado';
   if(gp){
     const b=gp.buttons.map(x=>x.pressed);const edge=i=>b[i]&&!prevB[i];
     const x=gp.axes[0]||0,y=gp.axes[1]||0;
