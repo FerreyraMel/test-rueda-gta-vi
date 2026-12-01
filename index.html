@@ -232,7 +232,7 @@ const SLOTS=[
 const LONG=4;
 const TASKS=[
  {id:'T1',short:'Molotov',type:'select',prompt:'Elegí la molotov',hint:'Enter, clic o A / ✕ para elegir.',target:'molotov'},
- {id:'T2',short:'Munición pistola',type:'question',prompt:'¿Cuánta munición tiene la pistola?',hint:'Respondé con 1–4 o clic.',options:['10 en el cargador, 29 de reserva','29 en el cargador, 10 de reserva','39 en total','No sé'],correct:0},
+ {id:'T2',short:'Munición pistola',type:'question',prompt:'¿Cuánta munición tiene la pistola?',hint:'Respondé con 1–5 o clic.',options:['10 en el cargador, 29 de reserva','29 en el cargador, 10 de reserva','39 en total','1029','No sé'],correct:0},
  {id:'T3',short:'Armas largas',type:'question',prompt:'¿Cuántas armas largas llevás?',hint:'Respondé con 1–4 o clic.',options:['1','2','3','No sé'],correct:2},
  {id:'T4',short:'Francotirador',type:'select',prompt:'Elegí el rifle de francotirador',hint:'Q / E, rueda del mouse o LB / RB cambian de arma.',target:'sniper'},
 ];
@@ -387,7 +387,7 @@ document.addEventListener('keydown',e=>{
   if(k==='q'){S.input='teclado';cycle(-1);}
   if(k==='e'){S.input='teclado';cycle(1);}
   if(e.key==='Escape')finishTask(false,'abandonada');
-  const t=TASKS[S.ti];if(S.running&&t&&t.type==='question'&&/^[1-4]$/.test(e.key))answer(+e.key-1);
+  const t=TASKS[S.ti];if(S.running&&t&&t.type==='question'&&/^[1-9]$/.test(e.key)&&+e.key<=t.options.length)answer(+e.key-1);
 });
 let prevB=[];
 function gpLoop(){
@@ -478,7 +478,7 @@ function setStatus(html){$('status').innerHTML=html;}
 async function send(){
   if(!lastPayload)lastPayload=payload();
   $('retryBtn').style.display='none';
-  if(!SHEET_URL){setStatus('Envío sin configurar (falta la URL de la planilla).');return;}
+  if(!SHEET_URL){setStatus('');return;}
   setStatus('<span class="spin"></span> Enviando respuestas…');
   try{
     await fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(lastPayload)});
